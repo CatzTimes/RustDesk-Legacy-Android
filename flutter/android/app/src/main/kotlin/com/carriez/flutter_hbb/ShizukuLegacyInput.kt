@@ -21,6 +21,7 @@ import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.ViewConfiguration
+import ffi.FFI
 import hbb.KeyEventConverter
 import hbb.MessageOuterClass
 import moe.shizuku.api.BinderContainer
@@ -150,6 +151,7 @@ object ShizukuLegacyInput {
         shizukuBinder = null
         inputBinder = null
         authorized = false
+        syncInputServiceState()
     }
 
     private val executor: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor()
@@ -236,6 +238,22 @@ object ShizukuLegacyInput {
     /** True when this legacy backend can be used on the current device. */
     val isLegacyBackendAvailable: Boolean
         get() = Build.VERSION.SDK_INT < Build.VERSION_CODES.N && isManagerInstalled
+
+    /** True when this backend can inject remote input right now. */
+    val isLegacyInputReady: Boolean
+        get() {
+            val binder = shizukuBinder
+            return isLegacyBackendAvailable && authorized &&
+                binder != null && binder.isBinderAlive
+        }
+
+    /**
+     * Rust drops every remote input event while enable-keyboard is off, so keep
+     * that option in step with what can inject.
+     */
+    private fun syncInputServiceState() {
+        FFI.setInputServiceOpen(InputService.isOpen)
+    }
 
     private val isManagerInstalled: Boolean
         get() {
@@ -337,6 +355,7 @@ object ShizukuLegacyInput {
     fun onPermissionResult(grantResults: IntArray) {
         val granted = grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
         authorized = granted
+        syncInputServiceState()
         Log.i(TAG, "Shizuku API_V23 permission ${if (granted) "granted" else "denied"}")
     }
 
@@ -378,6 +397,7 @@ object ShizukuLegacyInput {
                 promptAuthorizationIfNeeded()
             }
         }
+        syncInputServiceState()
     }
 
     private fun promptAuthorizationIfNeeded(force: Boolean = false) {
@@ -637,6 +657,7 @@ object ShizukuLegacyInput {
                     reply.readException()
                     val ok = reply.readInt() != 0
                     authorized = ok
+                    syncInputServiceState()
                     Log.i(TAG, "setUidToken: $ok")
                     if (!ok) {
                         // Stale token: the server was restarted since the last

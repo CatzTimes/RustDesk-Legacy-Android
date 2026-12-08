@@ -75,8 +75,11 @@ class InputService : AccessibilityService() {
 
     companion object {
         var ctx: InputService? = null
+        // Rust drops every remote input event while enable-keyboard is off, and
+        // on legacy devices the Shizuku backend injects without this service, so
+        // report it as open while that backend can inject.
         val isOpen: Boolean
-            get() = ctx != null
+            get() = ctx != null || ShizukuLegacyInput.isLegacyInputReady
     }
 
     private fun notifyInputState() {
