@@ -249,10 +249,18 @@ object ShizukuLegacyInput {
 
     /**
      * Rust drops every remote input event while enable-keyboard is off, so keep
-     * that option in step with what can inject.
+     * that option in step with what can inject. The Flutter side writes the same
+     * option back from this state, so it has to follow too.
      */
     private fun syncInputServiceState() {
-        FFI.setInputServiceOpen(InputService.isOpen)
+        val open = InputService.isOpen
+        FFI.setInputServiceOpen(open)
+        Handler(Looper.getMainLooper()).post {
+            MainActivity.flutterMethodChannel?.invokeMethod(
+                "on_state_changed",
+                mapOf("name" to "input", "value" to open.toString())
+            )
+        }
     }
 
     private val isManagerInstalled: Boolean
