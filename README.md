@@ -49,7 +49,9 @@
 
 - [Releases](https://github.com/CatzTimes/RustDesk-Legacy-Android/releases)：随官方正式版本更新。当前发布 `v1.5.4-shizuku.1`，基于官方 `1.5.4`（历史发布：`v1.5.0-shizuku.1`、`v1.5.1-shizuku.1`、`v1.5.3-shizuku.1`）。
 - [Actions](https://github.com/CatzTimes/RustDesk-Legacy-Android/actions/workflows/build-android-apk.yml)：可手动触发构建（armv7 + arm64）。
-- 注意：本仓库 APK 为 debug 签名，与官方版签名不同——从官方版切换需**卸载重装**（会清除应用内配置）。
+- 签名：本仓库 APK 使用固定的发布密钥签名，与官方版签名不同——从官方版切换仍需**卸载重装**（会清除应用内配置）。
+- 覆盖升级：已发布的四个版本（`v1.5.0` / `v1.5.1` / `v1.5.3` / `v1.5.4-shizuku.1`）已于 2026-12-09 统一用该密钥重新签名（只换签名，APK 内容不变），各版本与各架构（armv7 / arm64）签名一致，可直接**覆盖安装**升级并保留应用内配置；此后发布的新版本沿用同一密钥。
+- 例外：2026-12-09 之前下载安装的旧包仍是 CI 临时 debug 签名（各版本、各架构互不相同），升级到重新签名后的包需**卸载一次**（会清除应用内配置）。
 
 ### 更新策略
 
@@ -105,6 +107,12 @@ The client in this fork is wire-compatible with every server version above (veri
 - Shizuku v11+: toggling RustDesk inside the Shizuku manager does **not** authorize this fork — the manager's grant only applies to attached clients and this client never attaches. Use the system runtime-permission prompt (Android 6) or the legacy authorization activity (Android 5.1) from step 3.
 - Android 5.1: a stale token after a Shizuku server restart re-prompts automatically; if no prompt appears, reopen RustDesk.
 - Since official 1.5.4, while the Shizuku backend is authorized the app reports keyboard/mouse permission as enabled (the in-app toggle shows on); turning that toggle off only disables remote input until the next Shizuku authorization change or service restart, which writes it back on, and the toggle keeps showing on.
+
+### APK & signing
+
+- APKs are signed with a fixed release key, different from the official RustDesk signature — switching from the official app still requires an **uninstall + reinstall** (in-app config is lost).
+- All four published releases (`v1.5.0` / `v1.5.1` / `v1.5.3` / `v1.5.4-shizuku.1`) were re-signed with that key on 2026-12-09 (signature only — the APK content is unchanged), so every version and both architectures (`armv7` / `arm64`) share one signature and you can **upgrade in place**, keeping the in-app config; later releases use the same key.
+- Exception: a build downloaded before 2026-12-09 still carries an ephemeral CI debug signature (different for every build and architecture), so moving to a re-signed package needs **one uninstall** (in-app config is lost).
 
 ### Credits
 
