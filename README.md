@@ -62,7 +62,7 @@
 - 不开启无障碍时，打字不可用（指针与按键不受影响）。
 - Shizuku v11 及以上：在 Shizuku manager 里给 RustDesk 打勾**不会**授权本分支——manager 的授权只对已 attach 的客户端生效，而本分支客户端从不 attach。请走第 3 步的**系统运行时权限弹窗**（Android 6）或旧版授权页（Android 5.1）。
 - Android 5.1：Shizuku 服务端重启导致 token 失效时会自动重新弹授权框；没有弹出时重新打开 RustDesk 即可。
-- 官方 1.5.4 起，Shizuku 已授权期间本应用会把「键盘/鼠标权限」报告为开启（应用内开关显示为开启）；关闭该开关会关闭远程输入，但开关仍显示为开启——重新开启需开启无障碍或重新授权 Shizuku。
+- 官方 1.5.4 起，Shizuku 已授权期间本应用会把「键盘/鼠标权限」报告为开启（应用内开关显示为开启）；关闭该开关只会暂时关闭远程输入——开关仍显示为开启，且 Shizuku 下一次授权状态变化或服务重启时会自动写回开启。
 
 ---
 
@@ -104,7 +104,7 @@ The client in this fork is wire-compatible with every server version above (veri
 - Typing requires the accessibility toggle; pointer and control keys work without it.
 - Shizuku v11+: toggling RustDesk inside the Shizuku manager does **not** authorize this fork — the manager's grant only applies to attached clients and this client never attaches. Use the system runtime-permission prompt (Android 6) or the legacy authorization activity (Android 5.1) from step 3.
 - Android 5.1: a stale token after a Shizuku server restart re-prompts automatically; if no prompt appears, reopen RustDesk.
-- Since official 1.5.4, while the Shizuku backend is authorized the app reports keyboard/mouse permission as enabled (the in-app toggle shows on); turning that toggle off disables remote input but the toggle keeps showing on — re-enable it by turning accessibility on or re-authorizing Shizuku.
+- Since official 1.5.4, while the Shizuku backend is authorized the app reports keyboard/mouse permission as enabled (the in-app toggle shows on); turning that toggle off only disables remote input until the next Shizuku authorization change or service restart, which writes it back on, and the toggle keeps showing on.
 
 ### Credits
 
