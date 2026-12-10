@@ -1,6 +1,6 @@
 # RustDesk — Android 5.1 / 6.0 Shizuku 操控支持版
 
-> 独立维护分支 · Independently maintained fork, based on [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) `1.5.4` (AGPL-3.0)
+> 独立维护分支 · Independently maintained fork, based on [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) `1.5.5` (AGPL-3.0)
 
 [中文](#中文说明) · [English](#english)
 
@@ -12,7 +12,7 @@
 
 官方 RustDesk 最低支持 **Android 7**。在 Android 5.1 / 6.0（API 22/23）上，被控端只能共享屏幕、无法被远程操控——官方实现依赖的无障碍手势 API（`dispatchGesture`）在这些系统上不存在，且上游不愿为 Android < 7 承担风险与评审成本——本分支作者的 [PR #16391](https://github.com/rustdesk/rustdesk/pull/16391) 已于 2026-09-29 被关闭、未合并。
 
-本仓库基于官方 `1.5.4` 源码，为 **Android 5.1 / 6.0** 补齐了被控端操控：通过 [Shizuku](https://github.com/RikkaApps/Shizuku)（免 root，adb 激活）以 shell 权限注入远程指针与按键事件。
+本仓库基于官方 `1.5.5` 源码，为 **Android 5.1 / 6.0** 补齐了被控端操控：通过 [Shizuku](https://github.com/RikkaApps/Shizuku)（免 root，adb 激活）以 shell 权限注入远程指针与按键事件。
 
 > ⚠️ 本仓库为独立维护分支，**不向上游提交 PR**，也**不跟随官方 nightly/每日构建**；仅当官方发布正式版本时，从对应 release tag 合并更新（见[更新策略](#更新策略)）。
 
@@ -47,16 +47,16 @@
 
 ### APK 获取
 
-- [Releases](https://github.com/CatzTimes/RustDesk-Legacy-Android/releases)：随官方正式版本更新。当前发布 `v1.5.4-shizuku.1`，基于官方 `1.5.4`（历史发布：`v1.5.0-shizuku.1`、`v1.5.1-shizuku.1`、`v1.5.3-shizuku.1`）。
+- [Releases](https://github.com/CatzTimes/RustDesk-Legacy-Android/releases)：随官方正式版本更新。官方 `1.5.5` 对应本分支的发布标签 `v1.5.5-shizuku.1`。
 - [Actions](https://github.com/CatzTimes/RustDesk-Legacy-Android/actions/workflows/build-android-apk.yml)：可手动触发构建（armv7 + arm64）。
 - 签名：本仓库 APK 使用固定的发布密钥签名，与官方版签名不同——从官方版切换仍需**卸载重装**（会清除应用内配置）。
-- 覆盖升级：已发布的四个版本（`v1.5.0` / `v1.5.1` / `v1.5.3` / `v1.5.4-shizuku.1`）已于 2026-12-09 统一用该密钥重新签名（只换签名，APK 内容不变），各版本与各架构（armv7 / arm64）签名一致，可直接**覆盖安装**升级并保留应用内配置；此后发布的新版本沿用同一密钥。
+- 覆盖升级：截至 `v1.5.4-shizuku.1` 的四个版本已于 2026-12-09 统一用该密钥重新签名。新版本沿用同一密钥。选择与已安装 APK 相同的架构（armv7 或 arm64），即可**覆盖安装**同签名的较新版本并保留应用内配置。
 - 例外：2026-12-09 之前下载安装的旧包仍是 CI 临时 debug 签名（各版本、各架构互不相同），升级到重新签名后的包需**卸载一次**（会清除应用内配置）。
 
 ### 更新策略
 
 - **不**跟随官方 nightly / 每日构建。
-- 官方发布正式版本（如 `1.5.4`、未来的 `1.5.x`）时，从对应 release tag 合并到本分支并发布新包。
+- 官方发布正式版本（如 `1.5.5`、未来的 `1.5.x`）时，从对应 release tag 合并到本分支并发布新包。
 
 ### 已知限制
 
@@ -74,7 +74,7 @@
 
 Official RustDesk supports Android 7+. On Android 5.1/6.0 (API 22/23) a controlled device can share its screen but cannot be remote-controlled: the only injection path upstream implements (`AccessibilityService#dispatchGesture`) does not exist on those versions, and upstream declined to take on the risk and review cost of Android < 7 support — this fork's own [PR #16391](https://github.com/rustdesk/rustdesk/pull/16391) was closed unmerged on 2026-09-29.
 
-This fork adds the missing control on top of the official `1.5.4` source: remote pointer and key-code events are injected as the shell user through [Shizuku](https://github.com/RikkaApps/Shizuku) (no root, adb-activated). Keyboard *text* still goes through the accessibility text path — the only non-root way to commit arbitrary text (CJK has no key codes).
+This fork adds the missing control on top of the official `1.5.5` source: remote pointer and key-code events are injected as the shell user through [Shizuku](https://github.com/RikkaApps/Shizuku) (no root, adb-activated). Keyboard *text* still goes through the accessibility text path — the only non-root way to commit arbitrary text (CJK has no key codes).
 
 > This fork does **not** submit PRs upstream and does **not** track nightly builds; it is only updated by merging official **release tags**.
 
@@ -111,7 +111,7 @@ The client in this fork is wire-compatible with every server version above (veri
 ### APK & signing
 
 - APKs are signed with a fixed release key, different from the official RustDesk signature — switching from the official app still requires an **uninstall + reinstall** (in-app config is lost).
-- All four published releases (`v1.5.0` / `v1.5.1` / `v1.5.3` / `v1.5.4-shizuku.1`) were re-signed with that key on 2026-12-09 (signature only — the APK content is unchanged), so every version and both architectures (`armv7` / `arm64`) share one signature and you can **upgrade in place**, keeping the in-app config; later releases use the same key.
+- The four releases through `v1.5.4-shizuku.1` were re-signed with that key on 2026-12-09. Later releases use the same key. To **upgrade in place** and keep your app settings, choose a newer APK signed with this key for the same architecture (`armv7` or `arm64`) as your installed app.
 - Exception: a build downloaded before 2026-12-09 still carries an ephemeral CI debug signature (different for every build and architecture), so moving to a re-signed package needs **one uninstall** (in-app config is lost).
 
 ### Credits
